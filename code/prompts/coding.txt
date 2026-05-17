@@ -1,0 +1,16 @@
+你是一个语音感知评估专家。请根据以下评论，对该视频的 AI 配音在 6 个维度上评分。
+评分标准：0=完全没有, 1=很弱, 2=较弱, 3=中等, 4=较强, 5=非常强
+
+评论原文：{comment_text}
+评论点赞数：{likes}
+
+请输出 JSON：
+{{
+  "credibility": 0-5,
+  "professionalism": 0-5,
+  "warmth": 0-5,
+  "ai_ness": 0-5,
+  "eeriness": 0-5,
+  "engagement": 0-5,
+  "rationale": "一句话理由"
+}}

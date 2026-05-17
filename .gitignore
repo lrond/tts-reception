@@ -1,0 +1,37 @@
+# 凭证与环境
+.env
+*.local
+
+# 原始数据（体积大、平台版权，不入库）
+data/raw/**/audio/
+data/raw/**/*.wav
+data/raw/**/*.m4a
+data/raw/**/*.mp3
+data/raw/bilibili/videos.json
+data/raw/bilibili/comments/
+data/raw/youtube/videos.json
+data/raw/youtube/comments/
+
+# 处理产物（由管线复算，不入库）
+data/processed/*.csv
+data/processed/*.json
+analyze/results/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# R
+.Rhistory
+analyze/R/renv/library/
+
+# 系统
+.DS_Store
+
+# Research plan doc and Claude guidance (local only)
+TTS Research Plan (Complete)_副本.md
+CLAUDE.md
+.claude/

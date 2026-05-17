@@ -1,0 +1,27 @@
+# —— 爬取 ——
+bilibili-api-python>=16.2.0
+yt-dlp>=2024.8.6
+
+# —— 声学提取 ——
+praat-parselmouth>=0.4.3
+librosa>=0.10.2
+soundfile>=0.12.1
+numpy>=1.26.0
+scipy>=1.13.0
+
+# —— LLM 调用 ——
+openai>=1.40.0          # OpenAI 兼容客户端，base_url 指向 MiniMax
+tenacity>=8.5.0         # 重试
+python-dotenv>=1.0.1
+
+# —— 建模与可视化 ——
+pandas>=2.2.0
+scikit-learn>=1.5.0
+shap>=0.46.0
+matplotlib>=3.9.0
+pingouin>=0.5.4         # ICC 信度计算
+pyyaml>=6.0.2
+tqdm>=4.66.0
+
+# 注：CLMM / GAM 验证性检验在 R 中运行，见 analyze/R/。
+# R 依赖：ordinal, mgcv, lme4, lmerTest（用 install.packages 安装）

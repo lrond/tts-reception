@@ -1,0 +1,61 @@
+# 爬取配置 —— 关键词、限速、纳入排除标准、对照子样本
+# 关键词逐字取自研究计划 Step 1。修改后须同步更新 OSF 预注册。
+
+bilibili:
+  target_videos: 225          # 200–250 主数据源
+  results_per_keyword: 30     # 每关键词取 Top 30
+  keywords:
+    # TTS 技术词
+    - AI配音
+    - TTS配音
+    - 语音合成
+    - AI语音
+    # 应用场景词
+    - AI朗读
+    - AI主播
+    - AI旁白
+    - 机器配音
+    # 品牌词
+    - MiniMax语音
+    - 豆包语音
+    - 火山语音
+    # 泛化词
+    - 人工智能配音
+    - 自动配音
+    - AI解说
+
+youtube:
+  target_videos: 65           # 50–80 次数据源
+  results_per_keyword: 20
+  keywords:
+    - AI配音 中文
+    - TTS 中文
+    - 语音合成 普通话
+    - AI朗读
+    - AI旁白
+    - AI新闻播报
+    - AI有声书
+    - AI解说
+
+# 改进 #3 生存偏差对照：额外爬取低播放量子样本
+survivorship_control:
+  enabled: true
+  target_videos: 30
+  max_views: 10000            # 仅保留播放量低于此阈值的视频
+
+comments:
+  top_n: 100                  # 每视频取点赞最高的前 N 条评论
+  sort_by: likes
+
+# 纳入 / 排除标准（计划 Step 1）
+inclusion:
+  audio_min_sec: 10
+  audio_max_sec: 120
+  max_age_months: 24          # 仅近 24 个月发布
+exclusion:
+  music_to_speech_ratio_max: 0.5   # 音乐/语音比阈值，详见 extract/music_detection.py
+
+# 限速：相邻 API 请求最小间隔（秒），避免触发风控
+rate_limit:
+  bilibili_request_interval: 2.0
+  youtube_request_interval: 1.0
